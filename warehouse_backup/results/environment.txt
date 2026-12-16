@@ -1,0 +1,2 @@
+Python 3.12.7 | Windows 11 | AMD64
+Seed base 317, 1 warm-up, 7 repeats, median milliseconds, 5 s per CSP solve

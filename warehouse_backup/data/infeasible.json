@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "grid": [
+    "..55.",
+    ".###.",
+    ".....",
+    ".###.",
+    "....."
+  ],
+  "depot": [0, 0],
+  "slots": [
+    {"id": 1, "duration": 15},
+    {"id": 2, "duration": 12},
+    {"id": 3, "duration": 16}
+  ],
+  "robots": [
+    {"id": "R1", "available_slots": [1, 2, 3]},
+    {"id": "R2", "available_slots": [1, 2, 3]}
+  ],
+  "tasks": [
+    {"id": "A", "pickup": [0, 4], "latest_slot": 1},
+    {"id": "B", "pickup": [2, 4], "after": ["A"]},
+    {"id": "C", "pickup": [4, 0], "eligible_robots": ["R2"]},
+    {"id": "D", "pickup": [4, 4], "latest_slot": 2}
+  ]
+}

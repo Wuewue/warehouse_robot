@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "grid": ["..#.", "..#.", "..#."],
+  "depot": [0, 0],
+  "slots": [{"id": 1, "duration": 20}],
+  "robots": [{"id": "R1", "available_slots": [1]}],
+  "tasks": [{"id": "X", "pickup": [0, 3]}]
+}

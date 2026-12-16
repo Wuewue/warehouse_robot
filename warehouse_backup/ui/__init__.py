@@ -1,0 +1,1 @@
+"""Warehouse simulator desktop interface."""

@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "grid": [
+    ".....",
+    ".....",
+    ".....",
+    ".....",
+    "....."
+  ],
+  "depot": [
+    0,
+    0
+  ],
+  "robots": [
+    {
+      "id": "R1",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "R2",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "R3",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "R4",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": 1,
+      "duration": 24
+    },
+    {
+      "id": 2,
+      "duration": 24
+    },
+    {
+      "id": 3,
+      "duration": 24
+    },
+    {
+      "id": 4,
+      "duration": 24
+    },
+    {
+      "id": 5,
+      "duration": 24
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "pickup": [
+        1,
+        1
+      ],
+      "earliest_slot": 1,
+      "latest_slot": 2
+    },
+    {
+      "id": "T2",
+      "pickup": [
+        1,
+        2
+      ],
+      "earliest_slot": 1,
+      "latest_slot": 2,
+      "eligible_robots": [
+        "R2"
+      ]
+    },
+    {
+      "id": "T3",
+      "pickup": [
+        1,
+        3
+      ],
+      "earliest_slot": 1,
+      "latest_slot": 2,
+      "eligible_robots": [
+        "R3"
+      ]
+    },
+    {
+      "id": "T4",
+      "pickup": [
+        1,
+        4
+      ],
+      "earliest_slot": 1,
+      "latest_slot": 2
+    },
+    {
+      "id": "T5",
+      "pickup": [
+        2,
+        1
+      ],
+      "earliest_slot": 2,
+      "latest_slot": 3,
+      "after": [
+        "T1"
+      ],
+      "eligible_robots": [
+        "R1"
+      ]
+    },
+    {
+      "id": "T6",
+      "pickup": [
+        2,
+        2
+      ],
+      "earliest_slot": 2,
+      "latest_slot": 3,
+      "after": [
+        "T2"
+      ],
+      "eligible_robots": [
+        "R2"
+      ]
+    },
+    {
+      "id": "T7",
+      "pickup": [
+        2,
+        3
+      ],
+      "earliest_slot": 2,
+      "latest_slot": 3,
+      "after": [
+        "T3"
+      ]
+    },
+    {
+      "id": "T8",
+      "pickup": [
+        2,
+        4
+      ],
+      "earliest_slot": 2,
+      "latest_slot": 3,
+      "after": [
+        "T4"
+      ],
+      "eligible_robots": [
+        "R4"
+      ]
+    },
+    {
+      "id": "T9",
+      "pickup": [
+        3,
+        1
+      ],
+      "earliest_slot": 3,
+      "latest_slot": 4,
+      "after": [
+        "T5"
+      ],
+      "eligible_robots": [
+        "R1"
+      ]
+    },
+    {
+      "id": "T10",
+      "pickup": [
+        3,
+        2
+      ],
+      "earliest_slot": 3,
+      "latest_slot": 4,
+      "after": [
+        "T6"
+      ]
+    },
+    {
+      "id": "T11",
+      "pickup": [
+        3,
+        3
+      ],
+      "earliest_slot": 5,
+      "latest_slot": 5,
+      "after": [
+        "T7"
+      ],
+      "eligible_robots": [
+        "R1"
+      ]
+    },
+    {
+      "id": "T12",
+      "pickup": [
+        3,
+        4
+      ],
+      "earliest_slot": 5,
+      "latest_slot": 5,
+      "after": [
+        "T8"
+      ],
+      "eligible_robots": [
+        "R1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Warehouse • Experiment results</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#102f45;
+font:16px/1.5 "Segoe UI",sans-serif}main,header>div{margin:auto;max-width:1040px;padding:24px}
+header{background:#102f45;color:white}h1{margin:6px 0;font-size:32px}
+a{color:#bcecdf;margin-right:20px}details{margin-bottom:12px;background:white;
+border:1px solid #d5e0e3;border-radius:8px;overflow:auto;padding:14px}
+summary{cursor:pointer;color:#007368;font-weight:650}table{border-collapse:collapse;
+margin-top:14px;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;white-space:nowrap;border-top:1px solid #d5e0e3}
+th{font-size:14px}td{font-size:15px}td.number{background:linear-gradient(to right,
+#c8ede3 var(--p),transparent var(--p)) no-repeat 0 85%/100% 6px;text-align:right}
+thead{background:#eff4f5}caption{font-size:13px;text-align:left;color:#4a6370}
+</style><header><div>ROBOT DISPATCH &nbsp; / &nbsp; AI SEARCH
+<h1>Measured performance</h1>
+<a href="#search">Route planning</a><a href="#csp">Task scheduling</a></div></header>
+<main><p>Expand a case to compare methods. Green bars scale to the maximum in each numeric
+column within that case. Travel time is simulated. Computer time is the median in milliseconds.</p>
+
+<p>Python 3.12.7 | Windows 11 | AMD64
+Seed base 317, 1 warm-up, 7 repeats, median milliseconds, 5 s per CSP solve
+</p>
+<h2 id="search">01   /   One-way routes</h2>
+<details open><summary>demo / A</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:50.000%">4</td>
+<td class="number" style="--p:100.000%">12</td>
+<td class="number" style="--p:50.000%">8</td>
+<td class="number" style="--p:38.795%">0.016100</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:50.000%">4</td>
+<td class="number" style="--p:100.000%">12</td>
+<td class="number" style="--p:25.000%">4</td>
+<td class="number" style="--p:28.434%">0.011800</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:100.000%">8</td>
+<td class="number" style="--p:66.667%">8</td>
+<td class="number" style="--p:100.000%">16</td>
+<td class="number" style="--p:100.000%">0.041500</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:50.000%">4</td>
+<td class="number" style="--p:100.000%">12</td>
+<td class="number" style="--p:25.000%">4</td>
+<td class="number" style="--p:25.542%">0.010600</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:100.000%">8</td>
+<td class="number" style="--p:66.667%">8</td>
+<td class="number" style="--p:62.500%">10</td>
+<td class="number" style="--p:72.289%">0.030000</td>
+</tr>
+</tbody></table></details>
+<details><summary>demo / B</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">6</td>
+<td class="number" style="--p:100.000%">14</td>
+<td class="number" style="--p:100.000%">14</td>
+<td class="number" style="--p:76.491%">0.021800</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">6</td>
+<td class="number" style="--p:100.000%">14</td>
+<td class="number" style="--p:42.857%">6</td>
+<td class="number" style="--p:51.930%">0.014800</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:100.000%">6</td>
+<td class="number" style="--p:42.857%">6</td>
+<td class="number" style="--p:78.571%">11</td>
+<td class="number" style="--p:100.000%">0.028500</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:100.000%">6</td>
+<td class="number" style="--p:100.000%">14</td>
+<td class="number" style="--p:42.857%">6</td>
+<td class="number" style="--p:46.316%">0.013200</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:100.000%">6</td>
+<td class="number" style="--p:42.857%">6</td>
+<td class="number" style="--p:50.000%">7</td>
+<td class="number" style="--p:74.035%">0.021100</td>
+</tr>
+</tbody></table></details>
+<details><summary>demo / C</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:33.333%">4</td>
+<td class="number" style="--p:20.000%">4</td>
+<td class="number" style="--p:83.333%">10</td>
+<td class="number" style="--p:59.041%">0.016000</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">12</td>
+<td class="number" style="--p:100.000%">20</td>
+<td class="number" style="--p:100.000%">12</td>
+<td class="number" style="--p:100.000%">0.027100</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:33.333%">4</td>
+<td class="number" style="--p:20.000%">4</td>
+<td class="number" style="--p:58.333%">7</td>
+<td class="number" style="--p:70.480%">0.019100</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:33.333%">4</td>
+<td class="number" style="--p:20.000%">4</td>
+<td class="number" style="--p:33.333%">4</td>
+<td class="number" style="--p:38.007%">0.010300</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:33.333%">4</td>
+<td class="number" style="--p:20.000%">4</td>
+<td class="number" style="--p:33.333%">4</td>
+<td class="number" style="--p:52.399%">0.014200</td>
+</tr>
+</tbody></table></details>
+<details><summary>demo / D</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">8</td>
+<td class="number" style="--p:100.000%">16</td>
+<td class="number" style="--p:100.000%">18</td>
+<td class="number" style="--p:64.619%">0.026300</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">8</td>
+<td class="number" style="--p:100.000%">16</td>
+<td class="number" style="--p:44.444%">8</td>
+<td class="number" style="--p:46.683%">0.019000</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:100.000%">8</td>
+<td class="number" style="--p:50.000%">8</td>
+<td class="number" style="--p:94.444%">17</td>
+<td class="number" style="--p:100.000%">0.040700</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:100.000%">8</td>
+<td class="number" style="--p:100.000%">16</td>
+<td class="number" style="--p:44.444%">8</td>
+<td class="number" style="--p:41.278%">0.016800</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:100.000%">8</td>
+<td class="number" style="--p:50.000%">8</td>
+<td class="number" style="--p:77.778%">14</td>
+<td class="number" style="--p:89.926%">0.036600</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_10_10_uniform / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:100.000%">91</td>
+<td class="number" style="--p:55.199%">0.144400</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">28</td>
+<td class="number" style="--p:100.000%">28</td>
+<td class="number" style="--p:32.967%">30</td>
+<td class="number" style="--p:27.523%">0.072000</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:100.000%">91</td>
+<td class="number" style="--p:98.624%">0.258000</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:78.571%">22</td>
+<td class="number" style="--p:78.571%">22</td>
+<td class="number" style="--p:26.374%">24</td>
+<td class="number" style="--p:24.044%">0.062900</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:96.703%">88</td>
+<td class="number" style="--p:100.000%">0.261600</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_10_10_weighted / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:68.182%">30</td>
+<td class="number" style="--p:100.000%">91</td>
+<td class="number" style="--p:55.553%">0.248100</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">28</td>
+<td class="number" style="--p:100.000%">44</td>
+<td class="number" style="--p:32.967%">30</td>
+<td class="number" style="--p:29.266%">0.130700</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:50.000%">22</td>
+<td class="number" style="--p:97.802%">89</td>
+<td class="number" style="--p:100.000%">0.446600</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:78.571%">22</td>
+<td class="number" style="--p:77.273%">34</td>
+<td class="number" style="--p:26.374%">24</td>
+<td class="number" style="--p:22.571%">0.100800</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:64.286%">18</td>
+<td class="number" style="--p:50.000%">22</td>
+<td class="number" style="--p:38.462%">35</td>
+<td class="number" style="--p:47.313%">0.211300</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_10_30_uniform / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:100.000%">79</td>
+<td class="number" style="--p:67.736%">0.192100</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">32</td>
+<td class="number" style="--p:100.000%">32</td>
+<td class="number" style="--p:49.367%">39</td>
+<td class="number" style="--p:43.829%">0.124300</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:100.000%">79</td>
+<td class="number" style="--p:100.000%">0.283600</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:31.646%">25</td>
+<td class="number" style="--p:28.315%">0.080300</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:62.025%">49</td>
+<td class="number" style="--p:79.372%">0.225100</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_10_30_weighted / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:84.375%">54</td>
+<td class="number" style="--p:100.000%">79</td>
+<td class="number" style="--p:57.527%">0.115400</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">32</td>
+<td class="number" style="--p:100.000%">64</td>
+<td class="number" style="--p:49.367%">39</td>
+<td class="number" style="--p:44.516%">0.089300</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:46.875%">30</td>
+<td class="number" style="--p:93.671%">74</td>
+<td class="number" style="--p:100.000%">0.200600</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:84.375%">54</td>
+<td class="number" style="--p:31.646%">25</td>
+<td class="number" style="--p:30.658%">0.061500</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:56.250%">18</td>
+<td class="number" style="--p:46.875%">30</td>
+<td class="number" style="--p:32.911%">26</td>
+<td class="number" style="--p:45.015%">0.090300</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_10_30_blocked / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">77</td>
+<td class="number" style="--p:51.000%">0.107100</td>
+</tr>
+<tr><th>DFS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">77</td>
+<td class="number" style="--p:75.286%">0.158100</td>
+</tr>
+<tr><th>UCS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">77</td>
+<td class="number" style="--p:94.619%">0.198700</td>
+</tr>
+<tr><th>Greedy</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">77</td>
+<td class="number" style="--p:70.286%">0.147600</td>
+</tr>
+<tr><th>A*</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">77</td>
+<td class="number" style="--p:100.000%">0.210000</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_20_10_uniform / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:50.000%">38</td>
+<td class="number" style="--p:50.000%">38</td>
+<td class="number" style="--p:100.000%">358</td>
+<td class="number" style="--p:50.876%">0.499500</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">76</td>
+<td class="number" style="--p:100.000%">76</td>
+<td class="number" style="--p:22.067%">79</td>
+<td class="number" style="--p:17.600%">0.172800</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:50.000%">38</td>
+<td class="number" style="--p:50.000%">38</td>
+<td class="number" style="--p:100.000%">358</td>
+<td class="number" style="--p:97.790%">0.960100</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:52.632%">40</td>
+<td class="number" style="--p:52.632%">40</td>
+<td class="number" style="--p:12.291%">44</td>
+<td class="number" style="--p:11.683%">0.114700</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:50.000%">38</td>
+<td class="number" style="--p:50.000%">38</td>
+<td class="number" style="--p:91.899%">329</td>
+<td class="number" style="--p:100.000%">0.981800</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_20_10_weighted / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:50.000%">38</td>
+<td class="number" style="--p:45.122%">74</td>
+<td class="number" style="--p:100.000%">358</td>
+<td class="number" style="--p:48.432%">0.504900</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">76</td>
+<td class="number" style="--p:100.000%">164</td>
+<td class="number" style="--p:22.067%">79</td>
+<td class="number" style="--p:16.998%">0.177200</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:52.632%">40</td>
+<td class="number" style="--p:26.829%">44</td>
+<td class="number" style="--p:99.441%">356</td>
+<td class="number" style="--p:100.000%">1.042500</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:52.632%">40</td>
+<td class="number" style="--p:46.341%">76</td>
+<td class="number" style="--p:12.291%">44</td>
+<td class="number" style="--p:11.252%">0.117300</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:52.632%">40</td>
+<td class="number" style="--p:26.829%">44</td>
+<td class="number" style="--p:61.453%">220</td>
+<td class="number" style="--p:68.182%">0.710800</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_20_30_uniform / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:100.000%">257</td>
+<td class="number" style="--p:57.319%">0.386500</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">58</td>
+<td class="number" style="--p:100.000%">58</td>
+<td class="number" style="--p:26.459%">68</td>
+<td class="number" style="--p:21.964%">0.148100</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:100.000%">257</td>
+<td class="number" style="--p:100.000%">0.674300</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:75.862%">44</td>
+<td class="number" style="--p:75.862%">44</td>
+<td class="number" style="--p:19.844%">51</td>
+<td class="number" style="--p:18.582%">0.125300</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:84.047%">216</td>
+<td class="number" style="--p:91.072%">0.614100</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_20_30_weighted / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:70.769%">92</td>
+<td class="number" style="--p:100.000%">257</td>
+<td class="number" style="--p:53.476%">0.740000</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">58</td>
+<td class="number" style="--p:100.000%">130</td>
+<td class="number" style="--p:26.459%">68</td>
+<td class="number" style="--p:21.347%">0.295400</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:55.385%">72</td>
+<td class="number" style="--p:100.000%">257</td>
+<td class="number" style="--p:93.099%">1.288300</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:75.862%">44</td>
+<td class="number" style="--p:76.923%">100</td>
+<td class="number" style="--p:19.844%">51</td>
+<td class="number" style="--p:18.355%">0.254000</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:68.966%">40</td>
+<td class="number" style="--p:55.385%">72</td>
+<td class="number" style="--p:98.444%">253</td>
+<td class="number" style="--p:100.000%">1.383800</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_20_30_blocked / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">254</td>
+<td class="number" style="--p:50.966%">0.337800</td>
+</tr>
+<tr><th>DFS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">254</td>
+<td class="number" style="--p:75.438%">0.500000</td>
+</tr>
+<tr><th>UCS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">254</td>
+<td class="number" style="--p:94.267%">0.624800</td>
+</tr>
+<tr><th>Greedy</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">254</td>
+<td class="number" style="--p:76.282%">0.505600</td>
+</tr>
+<tr><th>A*</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">254</td>
+<td class="number" style="--p:100.000%">0.662800</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_50_10_uniform / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:20.000%">98</td>
+<td class="number" style="--p:20.000%">98</td>
+<td class="number" style="--p:100.000%">2254</td>
+<td class="number" style="--p:42.882%">3.221700</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">490</td>
+<td class="number" style="--p:100.000%">490</td>
+<td class="number" style="--p:22.626%">510</td>
+<td class="number" style="--p:16.191%">1.216400</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:20.000%">98</td>
+<td class="number" style="--p:20.000%">98</td>
+<td class="number" style="--p:100.000%">2254</td>
+<td class="number" style="--p:100.000%">7.512900</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:21.224%">104</td>
+<td class="number" style="--p:21.224%">104</td>
+<td class="number" style="--p:4.747%">107</td>
+<td class="number" style="--p:4.487%">0.337100</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:20.000%">98</td>
+<td class="number" style="--p:20.000%">98</td>
+<td class="number" style="--p:85.670%">1931</td>
+<td class="number" style="--p:90.474%">6.797200</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_50_10_weighted / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:20.000%">98</td>
+<td class="number" style="--p:23.926%">234</td>
+<td class="number" style="--p:100.000%">2254</td>
+<td class="number" style="--p:43.029%">3.173400</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">490</td>
+<td class="number" style="--p:100.000%">978</td>
+<td class="number" style="--p:22.626%">510</td>
+<td class="number" style="--p:15.902%">1.172800</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:20.408%">100</td>
+<td class="number" style="--p:10.634%">104</td>
+<td class="number" style="--p:99.867%">2251</td>
+<td class="number" style="--p:100.000%">7.375000</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:21.224%">104</td>
+<td class="number" style="--p:22.086%">216</td>
+<td class="number" style="--p:4.747%">107</td>
+<td class="number" style="--p:4.329%">0.319300</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:20.408%">100</td>
+<td class="number" style="--p:10.634%">104</td>
+<td class="number" style="--p:24.312%">548</td>
+<td class="number" style="--p:26.624%">1.963500</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_50_30_uniform / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:33.333%">98</td>
+<td class="number" style="--p:33.333%">98</td>
+<td class="number" style="--p:100.000%">1650</td>
+<td class="number" style="--p:42.582%">2.350400</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">294</td>
+<td class="number" style="--p:100.000%">294</td>
+<td class="number" style="--p:37.273%">615</td>
+<td class="number" style="--p:24.117%">1.331200</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:33.333%">98</td>
+<td class="number" style="--p:33.333%">98</td>
+<td class="number" style="--p:100.000%">1650</td>
+<td class="number" style="--p:100.000%">5.519700</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:40.136%">118</td>
+<td class="number" style="--p:40.136%">118</td>
+<td class="number" style="--p:10.667%">176</td>
+<td class="number" style="--p:8.145%">0.449600</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:33.333%">98</td>
+<td class="number" style="--p:33.333%">98</td>
+<td class="number" style="--p:43.515%">718</td>
+<td class="number" style="--p:46.870%">2.587100</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_50_30_weighted / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>Found</td>
+<td class="number" style="--p:33.333%">98</td>
+<td class="number" style="--p:31.353%">190</td>
+<td class="number" style="--p:100.000%">1650</td>
+<td class="number" style="--p:48.876%">2.331200</td>
+</tr>
+<tr><th>DFS</th><td>Found</td>
+<td class="number" style="--p:100.000%">294</td>
+<td class="number" style="--p:100.000%">606</td>
+<td class="number" style="--p:37.273%">615</td>
+<td class="number" style="--p:28.285%">1.349100</td>
+</tr>
+<tr><th>UCS</th><td>Found</td>
+<td class="number" style="--p:34.014%">100</td>
+<td class="number" style="--p:23.102%">140</td>
+<td class="number" style="--p:99.758%">1646</td>
+<td class="number" style="--p:100.000%">4.769600</td>
+</tr>
+<tr><th>Greedy</th><td>Found</td>
+<td class="number" style="--p:40.136%">118</td>
+<td class="number" style="--p:43.894%">266</td>
+<td class="number" style="--p:10.667%">176</td>
+<td class="number" style="--p:9.303%">0.443700</td>
+</tr>
+<tr><th>A*</th><td>Found</td>
+<td class="number" style="--p:34.014%">100</td>
+<td class="number" style="--p:23.102%">140</td>
+<td class="number" style="--p:61.152%">1009</td>
+<td class="number" style="--p:65.442%">3.121300</td>
+</tr>
+</tbody></table></details>
+<details><summary>grid_50_30_blocked / P</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Moves</th>
+<th>Minutes</th>
+<th>Expanded</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>BFS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">1648</td>
+<td class="number" style="--p:45.063%">2.291200</td>
+</tr>
+<tr><th>DFS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">1648</td>
+<td class="number" style="--p:67.833%">3.448900</td>
+</tr>
+<tr><th>UCS</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">1648</td>
+<td class="number" style="--p:90.270%">4.589700</td>
+</tr>
+<tr><th>Greedy</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">1648</td>
+<td class="number" style="--p:72.809%">3.701900</td>
+</tr>
+<tr><th>A*</th><td>No path</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:0.000%">-</td>
+<td class="number" style="--p:100.000%">1648</td>
+<td class="number" style="--p:100.000%">5.084400</td>
+</tr>
+</tbody></table></details>
+<h2 id="csp">02   /   Scheduling</h2>
+<details open><summary>demo</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Calls</th>
+<th>Backtracks</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>Basic BT</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">6</td>
+<td class="number" style="--p:100.000%">1</td>
+<td class="number" style="--p:33.114%">0.040200</td>
+</tr>
+<tr><th>BT + MRV</th><td>FEASIBLE</td>
+<td class="number" style="--p:83.333%">5</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:100.000%">0.121400</td>
+</tr>
+<tr><th>BT + MRV + FC</th><td>FEASIBLE</td>
+<td class="number" style="--p:83.333%">5</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:42.422%">0.051500</td>
+</tr>
+</tbody></table></details>
+<details><summary>infeasible</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Calls</th>
+<th>Backtracks</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>Basic BT</th><td>INFEASIBLE</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:100.000%">0.012400</td>
+</tr>
+<tr><th>BT + MRV</th><td>INFEASIBLE</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:85.484%">0.010600</td>
+</tr>
+<tr><th>BT + MRV + FC</th><td>INFEASIBLE</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:83.871%">0.010400</td>
+</tr>
+</tbody></table></details>
+<details><summary>csp_4_feasible</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Calls</th>
+<th>Backtracks</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>Basic BT</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">5</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:27.215%">0.021500</td>
+</tr>
+<tr><th>BT + MRV</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">5</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:100.000%">0.079000</td>
+</tr>
+<tr><th>BT + MRV + FC</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">5</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:48.354%">0.038200</td>
+</tr>
+</tbody></table></details>
+<details><summary>csp_4_conflict</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Calls</th>
+<th>Backtracks</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>Basic BT</th><td>INFEASIBLE</td>
+<td class="number" style="--p:100.000%">17</td>
+<td class="number" style="--p:100.000%">16</td>
+<td class="number" style="--p:100.000%">0.057900</td>
+</tr>
+<tr><th>BT + MRV</th><td>INFEASIBLE</td>
+<td class="number" style="--p:11.765%">2</td>
+<td class="number" style="--p:6.250%">1</td>
+<td class="number" style="--p:72.712%">0.042100</td>
+</tr>
+<tr><th>BT + MRV + FC</th><td>INFEASIBLE</td>
+<td class="number" style="--p:5.882%">1</td>
+<td class="number" style="--p:6.250%">1</td>
+<td class="number" style="--p:35.751%">0.020700</td>
+</tr>
+</tbody></table></details>
+<details><summary>csp_8_feasible</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Calls</th>
+<th>Backtracks</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>Basic BT</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">9</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:11.290%">0.069600</td>
+</tr>
+<tr><th>BT + MRV</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">9</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:100.000%">0.616500</td>
+</tr>
+<tr><th>BT + MRV + FC</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">9</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:38.686%">0.238500</td>
+</tr>
+</tbody></table></details>
+<details><summary>csp_8_conflict</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Calls</th>
+<th>Backtracks</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>Basic BT</th><td>INFEASIBLE</td>
+<td class="number" style="--p:100.000%">301</td>
+<td class="number" style="--p:100.000%">300</td>
+<td class="number" style="--p:100.000%">1.342200</td>
+</tr>
+<tr><th>BT + MRV</th><td>INFEASIBLE</td>
+<td class="number" style="--p:0.664%">2</td>
+<td class="number" style="--p:0.333%">1</td>
+<td class="number" style="--p:6.534%">0.087700</td>
+</tr>
+<tr><th>BT + MRV + FC</th><td>INFEASIBLE</td>
+<td class="number" style="--p:0.332%">1</td>
+<td class="number" style="--p:0.333%">1</td>
+<td class="number" style="--p:2.883%">0.038700</td>
+</tr>
+</tbody></table></details>
+<details><summary>csp_12_feasible</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Calls</th>
+<th>Backtracks</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>Basic BT</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">13</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:9.509%">0.078500</td>
+</tr>
+<tr><th>BT + MRV</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">13</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:100.000%">0.825500</td>
+</tr>
+<tr><th>BT + MRV + FC</th><td>FEASIBLE</td>
+<td class="number" style="--p:100.000%">13</td>
+<td class="number" style="--p:0.000%">0</td>
+<td class="number" style="--p:28.552%">0.235700</td>
+</tr>
+</tbody></table></details>
+<details open><summary>csp_12_conflict</summary><table>
+<thead><tr><th>Method</th><th>Outcome</th>
+<th>Calls</th>
+<th>Backtracks</th>
+<th>Time (ms)</th>
+</tr></thead><tbody>
+<tr><th>Basic BT</th><td>INFEASIBLE</td>
+<td class="number" style="--p:100.000%">11344</td>
+<td class="number" style="--p:100.000%">11343</td>
+<td class="number" style="--p:100.000%">80.543600</td>
+</tr>
+<tr><th>BT + MRV</th><td>INFEASIBLE</td>
+<td class="number" style="--p:0.018%">2</td>
+<td class="number" style="--p:0.009%">1</td>
+<td class="number" style="--p:0.211%">0.170200</td>
+</tr>
+<tr><th>BT + MRV + FC</th><td>INFEASIBLE</td>
+<td class="number" style="--p:0.009%">1</td>
+<td class="number" style="--p:0.009%">1</td>
+<td class="number" style="--p:0.083%">0.067000</td>
+</tr>
+</tbody></table></details>
+</main></html>
